@@ -1,0 +1,1836 @@
+{
+ "schema_version": "0.1",
+ "id": "demo-318-larkspur",
+ "address": {
+  "line1": "318 Larkspur Court",
+  "city": "Fairview",
+  "state": "ST",
+  "postal_code": "00000"
+ },
+ "location": null,
+ "front_side": "south",
+ "facts": {
+  "stories": 2.0,
+  "basement": true,
+  "basement_finished": true,
+  "living_area_m2": 228.0,
+  "beds": 4,
+  "baths_full": 2,
+  "baths_half": 1,
+  "year_built": 1994,
+  "garage_spaces": 2,
+  "construction": "wood frame"
+ },
+ "floors": [
+  {
+   "id": "B",
+   "name": "Basement",
+   "level": -1,
+   "elevation": -2.55,
+   "height": 2.3,
+   "rooms": [
+    {
+     "id": "B-rec",
+     "type": "rec_room",
+     "label": "Rec room",
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       6.6,
+       0.0
+      ],
+      [
+       6.6,
+       2.6
+      ],
+      [
+       5.6,
+       2.6
+      ],
+      [
+       5.6,
+       5.0
+      ],
+      [
+       0.0,
+       5.0
+      ]
+     ],
+     "confidence": 0.55,
+     "source": "photos",
+     "evidence": [
+      "p14",
+      "p15"
+     ],
+     "features": [
+      "carpet",
+      "wet bar"
+     ],
+     "area_m2": 30.6,
+     "descriptor": "Basement \u00b7 front-left corner \u00b7 under the living room \u00b7 at the bottom of the stairs"
+    },
+    {
+     "id": "B-bed4",
+     "type": "bedroom",
+     "label": "Bedroom 4",
+     "polygon": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       4.2,
+       5.0
+      ],
+      [
+       4.2,
+       8.5
+      ],
+      [
+       0.0,
+       8.5
+      ]
+     ],
+     "confidence": 0.5,
+     "source": "photos",
+     "evidence": [
+      "p16"
+     ],
+     "features": [
+      "egress window in a window well"
+     ],
+     "area_m2": 14.7,
+     "descriptor": "Basement \u00b7 back-left corner \u00b7 under the family room"
+    },
+    {
+     "id": "B-storage",
+     "type": "storage",
+     "label": "Storage",
+     "polygon": [
+      [
+       4.2,
+       5.0
+      ],
+      [
+       5.6,
+       5.0
+      ],
+      [
+       5.6,
+       6.2
+      ],
+      [
+       6.6,
+       6.2
+      ],
+      [
+       6.6,
+       8.5
+      ],
+      [
+       4.2,
+       8.5
+      ]
+     ],
+     "confidence": 0.35,
+     "source": "inferred",
+     "evidence": [],
+     "features": [],
+     "area_m2": 7.2,
+     "descriptor": "Basement \u00b7 back, center \u00b7 under the half bath"
+    },
+    {
+     "id": "B-unfinished",
+     "type": "unfinished",
+     "label": "Unfinished storage",
+     "polygon": [
+      [
+       6.6,
+       0.0
+      ],
+      [
+       11.0,
+       0.0
+      ],
+      [
+       11.0,
+       4.2
+      ],
+      [
+       6.6,
+       4.2
+      ]
+     ],
+     "confidence": 0.45,
+     "source": "photos",
+     "evidence": [
+      "p17"
+     ],
+     "features": [],
+     "area_m2": 18.5,
+     "descriptor": "Basement \u00b7 front-right corner \u00b7 under the dining room"
+    },
+    {
+     "id": "B-utility",
+     "type": "utility",
+     "label": "Utility room",
+     "polygon": [
+      [
+       6.6,
+       4.2
+      ],
+      [
+       11.0,
+       4.2
+      ],
+      [
+       11.0,
+       8.5
+      ],
+      [
+       6.6,
+       8.5
+      ]
+     ],
+     "confidence": 0.55,
+     "source": "photos",
+     "evidence": [
+      "p18"
+     ],
+     "features": [
+      "gas furnace",
+      "water heater",
+      "electrical panel"
+     ],
+     "area_m2": 18.9,
+     "descriptor": "Basement \u00b7 back-right corner \u00b7 under the kitchen"
+    }
+   ],
+   "openings": [
+    {
+     "id": "B-o1",
+     "type": "door",
+     "a": [
+      2.4,
+      5.0
+     ],
+     "b": [
+      3.25,
+      5.0
+     ],
+     "rooms": [
+      "B-rec",
+      "B-bed4"
+     ],
+     "confidence": 0.4
+    },
+    {
+     "id": "B-o2",
+     "type": "door",
+     "a": [
+      4.5,
+      5.0
+     ],
+     "b": [
+      5.3,
+      5.0
+     ],
+     "rooms": [
+      "B-rec",
+      "B-storage"
+     ],
+     "confidence": 0.35
+    },
+    {
+     "id": "B-o3",
+     "type": "door",
+     "a": [
+      6.6,
+      0.8
+     ],
+     "b": [
+      6.6,
+      1.65
+     ],
+     "rooms": [
+      "B-rec",
+      "B-unfinished"
+     ],
+     "confidence": 0.4
+    },
+    {
+     "id": "B-o4",
+     "type": "door",
+     "a": [
+      8.0,
+      4.2
+     ],
+     "b": [
+      8.85,
+      4.2
+     ],
+     "rooms": [
+      "B-unfinished",
+      "B-utility"
+     ],
+     "confidence": 0.45
+    },
+    {
+     "id": "B-w1",
+     "type": "window",
+     "a": [
+      1.5,
+      0.0
+     ],
+     "b": [
+      2.4,
+      0.0
+     ],
+     "rooms": [
+      "B-rec",
+      "exterior"
+     ],
+     "confidence": 0.4
+    },
+    {
+     "id": "B-w2",
+     "type": "window",
+     "a": [
+      0.0,
+      6.2
+     ],
+     "b": [
+      0.0,
+      7.2
+     ],
+     "rooms": [
+      "B-bed4",
+      "exterior"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "id": "B-w3",
+     "type": "window",
+     "a": [
+      8.5,
+      0.0
+     ],
+     "b": [
+      9.3,
+      0.0
+     ],
+     "rooms": [
+      "B-unfinished",
+      "exterior"
+     ],
+     "confidence": 0.4
+    },
+    {
+     "id": "B-w4",
+     "type": "window",
+     "a": [
+      11.0,
+      6.0
+     ],
+     "b": [
+      11.0,
+      6.8
+     ],
+     "rooms": [
+      "B-utility",
+      "exterior"
+     ],
+     "confidence": 0.4
+    }
+   ]
+  },
+  {
+   "id": "1",
+   "name": "Main floor",
+   "level": 0,
+   "elevation": 0.0,
+   "height": 2.7,
+   "rooms": [
+    {
+     "id": "1-foyer",
+     "type": "foyer",
+     "label": "Foyer",
+     "polygon": [
+      [
+       4.2,
+       0.0
+      ],
+      [
+       6.6,
+       0.0
+      ],
+      [
+       6.6,
+       2.6
+      ],
+      [
+       4.2,
+       2.6
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "p02",
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 6.2,
+     "descriptor": "Main floor \u00b7 front, center \u00b7 at the bottom of the stairs \u00b7 has an outside door"
+    },
+    {
+     "id": "1-hall",
+     "type": "hallway",
+     "label": "Hall",
+     "polygon": [
+      [
+       4.2,
+       2.6
+      ],
+      [
+       5.6,
+       2.6
+      ],
+      [
+       5.6,
+       6.2
+      ],
+      [
+       4.2,
+       6.2
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 5.0,
+     "descriptor": "Main floor \u00b7 center"
+    },
+    {
+     "id": "1-rear-hall",
+     "type": "hallway",
+     "label": "Rear hall",
+     "polygon": [
+      [
+       4.2,
+       6.2
+      ],
+      [
+       6.6,
+       6.2
+      ],
+      [
+       6.6,
+       7.0
+      ],
+      [
+       4.2,
+       7.0
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 1.9,
+     "descriptor": "Main floor \u00b7 back, center \u00b7 by the basement stairs"
+    },
+    {
+     "id": "1-half-bath",
+     "type": "half_bath",
+     "label": "Half bath",
+     "polygon": [
+      [
+       4.2,
+       7.0
+      ],
+      [
+       6.6,
+       7.0
+      ],
+      [
+       6.6,
+       8.5
+      ],
+      [
+       4.2,
+       8.5
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p11"
+     ],
+     "features": [],
+     "area_m2": 3.6,
+     "descriptor": "Main floor \u00b7 back, center"
+    },
+    {
+     "id": "1-living",
+     "type": "living",
+     "label": "Living room",
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       4.2,
+       0.0
+      ],
+      [
+       4.2,
+       5.0
+      ],
+      [
+       0.0,
+       5.0
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p03",
+      "p04"
+     ],
+     "features": [
+      "fireplace",
+      "bay window facing the street"
+     ],
+     "area_m2": 21.0,
+     "descriptor": "Main floor \u00b7 front-left corner"
+    },
+    {
+     "id": "1-family",
+     "type": "family",
+     "label": "Family room",
+     "polygon": [
+      [
+       0.0,
+       5.0
+      ],
+      [
+       4.2,
+       5.0
+      ],
+      [
+       4.2,
+       8.5
+      ],
+      [
+       0.0,
+       8.5
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p05"
+     ],
+     "features": [
+      "sliding door to the back deck"
+     ],
+     "area_m2": 14.7,
+     "descriptor": "Main floor \u00b7 back-left corner \u00b7 has an outside door"
+    },
+    {
+     "id": "1-dining",
+     "type": "dining",
+     "label": "Dining room",
+     "polygon": [
+      [
+       6.6,
+       0.0
+      ],
+      [
+       11.0,
+       0.0
+      ],
+      [
+       11.0,
+       4.2
+      ],
+      [
+       6.6,
+       4.2
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p06"
+     ],
+     "features": [],
+     "area_m2": 18.5,
+     "descriptor": "Main floor \u00b7 front-right corner"
+    },
+    {
+     "id": "1-kitchen",
+     "type": "kitchen",
+     "label": "Kitchen",
+     "polygon": [
+      [
+       6.6,
+       4.2
+      ],
+      [
+       11.0,
+       4.2
+      ],
+      [
+       11.0,
+       8.5
+      ],
+      [
+       6.6,
+       8.5
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p07",
+      "p08"
+     ],
+     "features": [
+      "island",
+      "gas range"
+     ],
+     "area_m2": 18.9,
+     "descriptor": "Main floor \u00b7 back-right corner \u00b7 has an outside door"
+    },
+    {
+     "id": "1-garage",
+     "type": "garage",
+     "label": "Garage",
+     "polygon": [
+      [
+       11.0,
+       0.0
+      ],
+      [
+       17.0,
+       0.0
+      ],
+      [
+       17.0,
+       6.5
+      ],
+      [
+       11.0,
+       6.5
+      ]
+     ],
+     "confidence": 0.7,
+     "source": "photos",
+     "evidence": [
+      "p01",
+      "assessor"
+     ],
+     "features": [
+      "2-car"
+     ],
+     "area_m2": 39.0,
+     "descriptor": "Main floor \u00b7 right end \u00b7 has an outside door"
+    }
+   ],
+   "openings": [
+    {
+     "id": "1-o1",
+     "type": "door",
+     "a": [
+      5.0,
+      0.0
+     ],
+     "b": [
+      5.9,
+      0.0
+     ],
+     "rooms": [
+      "1-foyer",
+      "exterior"
+     ],
+     "confidence": 0.85
+    },
+    {
+     "id": "1-o2",
+     "type": "opening",
+     "a": [
+      4.2,
+      0.6
+     ],
+     "b": [
+      4.2,
+      2.2
+     ],
+     "rooms": [
+      "1-foyer",
+      "1-living"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o3",
+     "type": "opening",
+     "a": [
+      6.6,
+      0.6
+     ],
+     "b": [
+      6.6,
+      2.2
+     ],
+     "rooms": [
+      "1-foyer",
+      "1-dining"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o4",
+     "type": "opening",
+     "a": [
+      4.2,
+      2.6
+     ],
+     "b": [
+      6.6,
+      2.6
+     ],
+     "rooms": [
+      "1-foyer",
+      "1-hall"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o5",
+     "type": "opening",
+     "a": [
+      4.2,
+      6.2
+     ],
+     "b": [
+      5.6,
+      6.2
+     ],
+     "rooms": [
+      "1-hall",
+      "1-rear-hall"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o6",
+     "type": "door",
+     "a": [
+      5.7,
+      6.2
+     ],
+     "b": [
+      6.5,
+      6.2
+     ],
+     "rooms": [
+      "1-rear-hall"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "id": "1-o7",
+     "type": "door",
+     "a": [
+      6.6,
+      6.25
+     ],
+     "b": [
+      6.6,
+      6.95
+     ],
+     "rooms": [
+      "1-rear-hall",
+      "1-kitchen"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o8",
+     "type": "door",
+     "a": [
+      4.8,
+      7.0
+     ],
+     "b": [
+      5.55,
+      7.0
+     ],
+     "rooms": [
+      "1-rear-hall",
+      "1-half-bath"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o9",
+     "type": "opening",
+     "a": [
+      1.0,
+      5.0
+     ],
+     "b": [
+      3.2,
+      5.0
+     ],
+     "rooms": [
+      "1-living",
+      "1-family"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o10",
+     "type": "door",
+     "a": [
+      4.2,
+      5.2
+     ],
+     "b": [
+      4.2,
+      6.0
+     ],
+     "rooms": [
+      "1-family",
+      "1-hall"
+     ],
+     "confidence": 0.75
+    },
+    {
+     "id": "1-o11",
+     "type": "opening",
+     "a": [
+      7.4,
+      4.2
+     ],
+     "b": [
+      9.2,
+      4.2
+     ],
+     "rooms": [
+      "1-dining",
+      "1-kitchen"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o12",
+     "type": "door",
+     "a": [
+      11.0,
+      5.1
+     ],
+     "b": [
+      11.0,
+      5.95
+     ],
+     "rooms": [
+      "1-kitchen",
+      "1-garage"
+     ],
+     "confidence": 0.75
+    },
+    {
+     "id": "1-o13",
+     "type": "door",
+     "a": [
+      9.6,
+      8.5
+     ],
+     "b": [
+      10.5,
+      8.5
+     ],
+     "rooms": [
+      "1-kitchen",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o14",
+     "type": "sliding_door",
+     "a": [
+      1.2,
+      8.5
+     ],
+     "b": [
+      3.0,
+      8.5
+     ],
+     "rooms": [
+      "1-family",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-o15",
+     "type": "garage_door",
+     "a": [
+      11.8,
+      0.0
+     ],
+     "b": [
+      16.2,
+      0.0
+     ],
+     "rooms": [
+      "1-garage",
+      "exterior"
+     ],
+     "confidence": 0.85
+    },
+    {
+     "id": "1-o16",
+     "type": "door",
+     "a": [
+      17.0,
+      4.8
+     ],
+     "b": [
+      17.0,
+      5.65
+     ],
+     "rooms": [
+      "1-garage",
+      "exterior"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "id": "1-w1",
+     "type": "window",
+     "a": [
+      0.8,
+      0.0
+     ],
+     "b": [
+      3.2,
+      0.0
+     ],
+     "rooms": [
+      "1-living",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-w2",
+     "type": "window",
+     "a": [
+      0.0,
+      1.5
+     ],
+     "b": [
+      0.0,
+      3.5
+     ],
+     "rooms": [
+      "1-living",
+      "exterior"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "id": "1-w3",
+     "type": "window",
+     "a": [
+      0.0,
+      5.8
+     ],
+     "b": [
+      0.0,
+      7.6
+     ],
+     "rooms": [
+      "1-family",
+      "exterior"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "id": "1-w4",
+     "type": "window",
+     "a": [
+      7.4,
+      0.0
+     ],
+     "b": [
+      10.2,
+      0.0
+     ],
+     "rooms": [
+      "1-dining",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-w5",
+     "type": "window",
+     "a": [
+      7.4,
+      8.5
+     ],
+     "b": [
+      9.0,
+      8.5
+     ],
+     "rooms": [
+      "1-kitchen",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "1-w6",
+     "type": "window",
+     "a": [
+      5.0,
+      8.5
+     ],
+     "b": [
+      5.6,
+      8.5
+     ],
+     "rooms": [
+      "1-half-bath",
+      "exterior"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "id": "1-w7",
+     "type": "window",
+     "a": [
+      17.0,
+      1.5
+     ],
+     "b": [
+      17.0,
+      2.5
+     ],
+     "rooms": [
+      "1-garage",
+      "exterior"
+     ],
+     "confidence": 0.5
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Upstairs",
+   "level": 1,
+   "elevation": 2.95,
+   "height": 2.5,
+   "rooms": [
+    {
+     "id": "2-bed2",
+     "type": "bedroom",
+     "label": "Bedroom 2",
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       4.2,
+       0.0
+      ],
+      [
+       4.2,
+       4.0
+      ],
+      [
+       0.0,
+       4.0
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p12"
+     ],
+     "features": [
+      "windows on the front and side"
+     ],
+     "area_m2": 16.8,
+     "descriptor": "Upstairs \u00b7 front-left corner \u00b7 above the living room"
+    },
+    {
+     "id": "2-bed3",
+     "type": "bedroom",
+     "label": "Bedroom 3",
+     "polygon": [
+      [
+       0.0,
+       4.0
+      ],
+      [
+       4.2,
+       4.0
+      ],
+      [
+       4.2,
+       8.5
+      ],
+      [
+       0.0,
+       8.5
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p13"
+     ],
+     "features": [
+      "window over the back yard"
+     ],
+     "area_m2": 18.9,
+     "descriptor": "Upstairs \u00b7 back-left corner \u00b7 above the family room"
+    },
+    {
+     "id": "2-linen",
+     "type": "closet",
+     "label": "Linen closet",
+     "polygon": [
+      [
+       4.2,
+       0.0
+      ],
+      [
+       6.6,
+       0.0
+      ],
+      [
+       6.6,
+       1.4
+      ],
+      [
+       4.2,
+       1.4
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 3.4,
+     "descriptor": "Upstairs \u00b7 front, center \u00b7 above the foyer"
+    },
+    {
+     "id": "2-hall",
+     "type": "hallway",
+     "label": "Hall",
+     "polygon": [
+      [
+       4.2,
+       1.4
+      ],
+      [
+       6.6,
+       1.4
+      ],
+      [
+       6.6,
+       2.6
+      ],
+      [
+       5.6,
+       2.6
+      ],
+      [
+       5.6,
+       6.2
+      ],
+      [
+       6.6,
+       6.2
+      ],
+      [
+       6.6,
+       7.0
+      ],
+      [
+       4.2,
+       7.0
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 9.8,
+     "descriptor": "Upstairs \u00b7 center \u00b7 above the hall \u00b7 at the top of the stairs"
+    },
+    {
+     "id": "2-hall-bath",
+     "type": "bathroom",
+     "label": "Hall bath",
+     "polygon": [
+      [
+       4.2,
+       7.0
+      ],
+      [
+       6.6,
+       7.0
+      ],
+      [
+       6.6,
+       8.5
+      ],
+      [
+       4.2,
+       8.5
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 3.6,
+     "descriptor": "Upstairs \u00b7 back, center \u00b7 above the half bath \u00b7 near the top of the stairs"
+    },
+    {
+     "id": "2-primary",
+     "type": "bedroom",
+     "label": "Primary bedroom",
+     "polygon": [
+      [
+       6.6,
+       0.0
+      ],
+      [
+       11.0,
+       0.0
+      ],
+      [
+       11.0,
+       4.6
+      ],
+      [
+       6.6,
+       4.6
+      ]
+     ],
+     "confidence": 0.85,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p09"
+     ],
+     "features": [
+      "en-suite bath",
+      "walk-in closet"
+     ],
+     "area_m2": 20.2,
+     "descriptor": "Upstairs \u00b7 front-right corner \u00b7 above the dining room"
+    },
+    {
+     "id": "2-wic",
+     "type": "closet",
+     "label": "Walk-in closet",
+     "polygon": [
+      [
+       6.6,
+       4.6
+      ],
+      [
+       8.4,
+       4.6
+      ],
+      [
+       8.4,
+       8.5
+      ],
+      [
+       6.6,
+       8.5
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1"
+     ],
+     "features": [],
+     "area_m2": 7.0,
+     "descriptor": "Upstairs \u00b7 back-right corner \u00b7 above the kitchen \u00b7 near the top of the stairs"
+    },
+    {
+     "id": "2-primary-bath",
+     "type": "bathroom",
+     "label": "Primary bath",
+     "polygon": [
+      [
+       8.4,
+       4.6
+      ],
+      [
+       11.0,
+       4.6
+      ],
+      [
+       11.0,
+       8.5
+      ],
+      [
+       8.4,
+       8.5
+      ]
+     ],
+     "confidence": 0.8,
+     "source": "floorplan",
+     "evidence": [
+      "fp1",
+      "p10"
+     ],
+     "features": [
+      "jetted tub"
+     ],
+     "area_m2": 10.1,
+     "descriptor": "Upstairs \u00b7 back-right corner \u00b7 above the kitchen"
+    }
+   ],
+   "openings": [
+    {
+     "id": "2-o1",
+     "type": "door",
+     "a": [
+      4.2,
+      2.2
+     ],
+     "b": [
+      4.2,
+      3.0
+     ],
+     "rooms": [
+      "2-bed2",
+      "2-hall"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o2",
+     "type": "door",
+     "a": [
+      4.2,
+      5.0
+     ],
+     "b": [
+      4.2,
+      5.8
+     ],
+     "rooms": [
+      "2-bed3",
+      "2-hall"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o3",
+     "type": "door",
+     "a": [
+      4.7,
+      1.4
+     ],
+     "b": [
+      5.4,
+      1.4
+     ],
+     "rooms": [
+      "2-linen",
+      "2-hall"
+     ],
+     "confidence": 0.75
+    },
+    {
+     "id": "2-o4",
+     "type": "door",
+     "a": [
+      4.6,
+      7.0
+     ],
+     "b": [
+      5.4,
+      7.0
+     ],
+     "rooms": [
+      "2-hall",
+      "2-hall-bath"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o5",
+     "type": "door",
+     "a": [
+      6.6,
+      1.6
+     ],
+     "b": [
+      6.6,
+      2.45
+     ],
+     "rooms": [
+      "2-hall",
+      "2-primary"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o6",
+     "type": "door",
+     "a": [
+      7.1,
+      4.6
+     ],
+     "b": [
+      7.85,
+      4.6
+     ],
+     "rooms": [
+      "2-primary",
+      "2-wic"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o7",
+     "type": "door",
+     "a": [
+      9.3,
+      4.6
+     ],
+     "b": [
+      10.1,
+      4.6
+     ],
+     "rooms": [
+      "2-primary",
+      "2-primary-bath"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-o8",
+     "type": "opening",
+     "a": [
+      5.6,
+      6.2
+     ],
+     "b": [
+      6.6,
+      6.2
+     ],
+     "rooms": [
+      "2-hall"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-w1",
+     "type": "window",
+     "a": [
+      1.0,
+      0.0
+     ],
+     "b": [
+      3.0,
+      0.0
+     ],
+     "rooms": [
+      "2-bed2",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-w2",
+     "type": "window",
+     "a": [
+      0.0,
+      1.4
+     ],
+     "b": [
+      0.0,
+      2.6
+     ],
+     "rooms": [
+      "2-bed2",
+      "exterior"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "id": "2-w3",
+     "type": "window",
+     "a": [
+      0.0,
+      5.5
+     ],
+     "b": [
+      0.0,
+      6.7
+     ],
+     "rooms": [
+      "2-bed3",
+      "exterior"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "id": "2-w4",
+     "type": "window",
+     "a": [
+      1.2,
+      8.5
+     ],
+     "b": [
+      2.8,
+      8.5
+     ],
+     "rooms": [
+      "2-bed3",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-w5",
+     "type": "window",
+     "a": [
+      7.4,
+      0.0
+     ],
+     "b": [
+      10.2,
+      0.0
+     ],
+     "rooms": [
+      "2-primary",
+      "exterior"
+     ],
+     "confidence": 0.8
+    },
+    {
+     "id": "2-w6",
+     "type": "window",
+     "a": [
+      11.0,
+      1.2
+     ],
+     "b": [
+      11.0,
+      3.0
+     ],
+     "rooms": [
+      "2-primary",
+      "exterior"
+     ],
+     "confidence": 0.7
+    },
+    {
+     "id": "2-w7",
+     "type": "window",
+     "a": [
+      9.2,
+      8.5
+     ],
+     "b": [
+      10.0,
+      8.5
+     ],
+     "rooms": [
+      "2-primary-bath",
+      "exterior"
+     ],
+     "confidence": 0.6
+    },
+    {
+     "id": "2-w8",
+     "type": "window",
+     "a": [
+      5.0,
+      8.5
+     ],
+     "b": [
+      5.6,
+      8.5
+     ],
+     "rooms": [
+      "2-hall-bath",
+      "exterior"
+     ],
+     "confidence": 0.6
+    }
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "id": "stair-B-1",
+   "from_floor": "B",
+   "to_floor": "1",
+   "start": [
+    6.1,
+    2.6
+   ],
+   "end": [
+    6.1,
+    6.2
+   ],
+   "width": 1.0,
+   "confidence": 0.5
+  },
+  {
+   "id": "stair-1-2",
+   "from_floor": "1",
+   "to_floor": "2",
+   "start": [
+    6.1,
+    2.6
+   ],
+   "end": [
+    6.1,
+    6.2
+   ],
+   "width": 1.0,
+   "confidence": 0.85
+  }
+ ],
+ "entries": [
+  {
+   "id": "e-front",
+   "type": "front_door",
+   "floor": "1",
+   "position": [
+    5.45,
+    0.0
+   ],
+   "label": "Front door",
+   "confidence": 0.9
+  },
+  {
+   "id": "e-rear",
+   "type": "rear_door",
+   "floor": "1",
+   "position": [
+    10.05,
+    8.5
+   ],
+   "label": "Rear door (kitchen)",
+   "confidence": 0.8
+  },
+  {
+   "id": "e-patio",
+   "type": "patio_door",
+   "floor": "1",
+   "position": [
+    2.1,
+    8.5
+   ],
+   "label": "Sliding door (family room to deck)",
+   "confidence": 0.8
+  },
+  {
+   "id": "e-garage",
+   "type": "garage_door",
+   "floor": "1",
+   "position": [
+    14.0,
+    0.0
+   ],
+   "label": "Garage door",
+   "confidence": 0.9
+  },
+  {
+   "id": "e-garage-side",
+   "type": "side_door",
+   "floor": "1",
+   "position": [
+    17.0,
+    5.2
+   ],
+   "label": "Garage side door",
+   "confidence": 0.6
+  },
+  {
+   "id": "e-egress",
+   "type": "window_egress",
+   "floor": "B",
+   "position": [
+    0.0,
+    6.7
+   ],
+   "label": "Egress window (basement bedroom)",
+   "confidence": 0.6
+  }
+ ],
+ "hazards": [
+  {
+   "id": "h-gas",
+   "type": "gas_meter",
+   "label": "Gas meter + shutoff (outside rear wall)",
+   "floor": "1",
+   "position": [
+    8.9,
+    8.8
+   ],
+   "source": "photos",
+   "evidence": [
+    "p22"
+   ]
+  },
+  {
+   "id": "h-panel",
+   "type": "electrical_panel",
+   "label": "Main electrical panel",
+   "floor": "B",
+   "position": [
+    10.6,
+    7.8
+   ],
+   "source": "photos",
+   "evidence": [
+    "p18"
+   ]
+  },
+  {
+   "id": "h-furnace",
+   "type": "gas_appliance",
+   "label": "Gas furnace + water heater",
+   "floor": "B",
+   "position": [
+    9.2,
+    6.4
+   ],
+   "source": "photos",
+   "evidence": [
+    "p18"
+   ]
+  },
+  {
+   "id": "h-solar",
+   "type": "solar_pv",
+   "label": "Rooftop solar (south roof)",
+   "floor": null,
+   "position": null,
+   "source": "photos",
+   "evidence": [
+    "p01"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "category": "hazard",
+   "text": "Rooftop solar panels on the south roof slope: treat the roof as energized; vertical ventilation is obstructed.",
+   "source": "photos",
+   "evidence": [
+    "p01"
+   ]
+  },
+  {
+   "category": "structure",
+   "text": "Built 1994, wood frame: engineered I-joist floors are likely. Expect faster floor failure under fire.",
+   "source": "inferred",
+   "evidence": []
+  },
+  {
+   "category": "access",
+   "text": "Pet door in the rear kitchen door: a dog may be inside.",
+   "source": "photos",
+   "evidence": [
+    "p08"
+   ]
+  },
+  {
+   "category": "egress",
+   "text": "Basement bedroom has an egress window in a window well on the west side.",
+   "source": "photos",
+   "evidence": [
+    "p16"
+   ]
+  },
+  {
+   "category": "utility",
+   "text": "Gas meter and shutoff on the rear exterior wall, behind the kitchen.",
+   "source": "photos",
+   "evidence": [
+    "p22"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "kind": "mls_listing",
+   "ref": "DEMO-MLS-0001 (fictional)",
+   "captured_at": "2021-05-14",
+   "license": "demo",
+   "notes": "31 photos and 1 floor plan image (main and upper floors)"
+  },
+  {
+   "kind": "assessor",
+   "ref": "Parcel 000-000-000 (fictional)",
+   "captured_at": "2025-01-01",
+   "license": "public record",
+   "notes": null
+  },
+  {
+   "kind": "synthetic_demo",
+   "ref": null,
+   "captured_at": null,
+   "license": null,
+   "notes": "Fictional property for demonstration only. Not a real address."
+  }
+ ],
+ "method": "floorplan",
+ "generated_at": "2026-12-01T09:00:00+00:00",
+ "overall_confidence": 0.72,
+ "warnings": [
+  "DEMO DATA: fictional property.",
+  "Main and upper floors come from a 2021 listing floor plan. Renovations since then are not reflected.",
+  "Basement layout was placed from listing photos (no basement plan in the listing)."
+ ]
+}

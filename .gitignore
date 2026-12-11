@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+web/node_modules/
+web/dist/
+
+# Runtime data: access logs and any real building models stay out of git.
+data/audit/
+data/buildings/*
+!data/buildings/demo-*.json
+
+.env
+.env.*
+eval-out/
