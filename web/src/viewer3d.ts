@@ -92,6 +92,7 @@ export class Viewer3D {
   private street: CSS2DObject;
   private down: { x: number; y: number } | null = null;
   private t0 = performance.now();
+  private scratch = new THREE.Vector3();
 
   constructor(
     container: HTMLElement,
@@ -138,7 +139,7 @@ export class Viewer3D {
     streetDiv.className = 'cv-street-tag';
     streetDiv.textContent = '▼ STREET / FRONT';
     this.street = new CSS2DObject(streetDiv);
-    this.street.position.copy(w([(bb.x0 + bb.x1) / 2, bb.y0 - 2.2], 0));
+    this.street.position.copy(w([(bb.x0 + bb.x1) / 2, bb.y0 - 1.8], 0));
     this.scene.add(this.street);
 
     this.rebuildStairs();
@@ -223,9 +224,8 @@ export class Viewer3D {
   }
 
   topView(): void {
-    const { center, radius } = this.focusBounds();
-    const d = this.distanceFor(radius) * 1.05;
-    this.animateTo(center.clone().add(new THREE.Vector3(0, d, 0.01)), center);
+    const { pos, target } = this.fit(new THREE.Vector3(0, 1, 0.0005).normalize());
+    this.animateTo(pos, target);
   }
 
   dispose(): void {
@@ -320,7 +320,8 @@ export class Viewer3D {
     tagDiv.className = 'cv-floor-tag';
     tagDiv.textContent = floor.name;
     const fb = bbox(floor.rooms.flatMap((r) => r.polygon));
-    fv.tag.position.copy(w([fb.x0 - 0.6, fb.y0 - 0.6], 0.2));
+    fv.tag.position.copy(w([fb.x1 + 0.5, (fb.y0 + fb.y1) / 2], 0.2));
+    fv.tag.center.set(0, 0.5);
     group.add(fv.tag);
 
     this.buildWalls(fv);
@@ -597,36 +598,83 @@ export class Viewer3D {
       this.beacon.visible = show;
       for (const c of this.beacon.children) c.visible = show;
     }
+    // "Street" sits in front of the lowest floor in view.
+    const shown = this.floors.filter((f) => f.visible && !f.ghost);
+    this.street.position.y = shown.length ? Math.min(...shown.map((f) => f.group.position.y)) : 0;
   }
 
-  private focusBounds(): { center: THREE.Vector3; radius: number } {
+  /** World-space box of what the current mode should show. */
+  private focusBox(): THREE.Box3 {
     const focus = this.mode === 'all' ? null : this.floors.find((f) => f.floor.id === this.mode);
     const views = focus ? [focus] : this.floors;
-    const pts = views.flatMap((v) => v.floor.rooms.flatMap((r) => r.polygon));
-    const b = bbox(pts);
-    const ys = views.map((v) => v.group.position.y);
-    const top = Math.max(...views.map((v) => v.group.position.y + (this.cutaway ? CUTAWAY_H : v.floor.height)));
-    const y0 = Math.min(...ys);
-    const center = new THREE.Vector3((b.x0 + b.x1) / 2, (y0 + top) / 2, -(b.y0 + b.y1) / 2);
-    const radius = 0.5 * Math.hypot(b.x1 - b.x0, b.y1 - b.y0, top - y0);
-    return { center, radius };
+    const b = bbox(views.flatMap((v) => v.floor.rooms.flatMap((r) => r.polygon)));
+    const box = new THREE.Box3();
+    for (const v of views) {
+      const y = v.group.position.y;
+      box.expandByPoint(new THREE.Vector3(b.x0, y - SLAB, -b.y1));
+      box.expandByPoint(new THREE.Vector3(b.x1, y + (this.cutaway ? CUTAWAY_H : v.floor.height), -b.y0));
+    }
+    if (!focus) box.max.x += 2.4; // floor name tags
+    const c = this.incident?.caller;
+    const cf = c?.state === 'in_room' ? views.find((v) => v.slabs.has(c.room_id ?? '')) : undefined;
+    if (cf) box.max.y = Math.max(box.max.y, cf.group.position.y + 3.8); // caller tag above the beam
+    return box;
   }
 
-  private distanceFor(radius: number): number {
-    const vfov = THREE.MathUtils.degToRad(this.camera.fov);
-    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect);
-    return (radius / Math.sin(Math.min(vfov, hfov) / 2)) * 0.92;
+  /** Camera position and target that fit the focus box, seen from `dir`, clear of the overlays. */
+  private fit(dir: THREE.Vector3): { pos: THREE.Vector3; target: THREE.Vector3 } {
+    this.resize();
+    const box = this.focusBox();
+    const corners: THREE.Vector3[] = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) corners.push(new THREE.Vector3(x, y, z));
+    const cam = this.camera.clone();
+    const target = box.getCenter(new THREE.Vector3());
+    const lim = { x: 0.9, top: 0.8, bottom: -0.8 };
+    const v = new THREE.Vector3();
+    const measure = (d: number) => {
+      cam.position.copy(target).addScaledVector(dir, d);
+      cam.lookAt(target);
+      cam.updateMatrixWorld(true);
+      const r = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity, behind: false };
+      for (const c of corners) {
+        v.copy(c).project(cam);
+        if (v.z > 1 || v.z < -1) r.behind = true;
+        r.x0 = Math.min(r.x0, v.x);
+        r.x1 = Math.max(r.x1, v.x);
+        r.y0 = Math.min(r.y0, v.y);
+        r.y1 = Math.max(r.y1, v.y);
+      }
+      return r;
+    };
+    let d = 30;
+    for (let iter = 0; iter < 5; iter++) {
+      let lo = 0.5;
+      let hi = 400;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        const r = measure(mid);
+        if (!r.behind && r.x0 >= -lim.x && r.x1 <= lim.x && r.y0 >= lim.bottom && r.y1 <= lim.top) hi = mid;
+        else lo = mid;
+      }
+      d = hi;
+      if (iter === 4) break;
+      // Re-center the target on the projected box, then fit again.
+      const r = measure(d);
+      const hh = d * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2);
+      const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0);
+      const up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
+      target.addScaledVector(right, ((r.x0 + r.x1) / 2) * hh * cam.aspect).addScaledVector(up, ((r.y0 + r.y1) / 2 - (lim.top + lim.bottom) / 2) * hh);
+    }
+    return { pos: target.clone().addScaledVector(dir, d), target };
   }
 
   private frame(animate: boolean): void {
-    const { center, radius } = this.focusBounds();
-    const d = this.distanceFor(radius);
     const dir = new THREE.Vector3(0.42, this.mode === 'all' ? 0.62 : 0.95, 1).normalize();
-    const pos = center.clone().add(dir.multiplyScalar(d));
-    if (animate) this.animateTo(pos, center);
+    const { pos, target } = this.fit(dir);
+    if (animate) this.animateTo(pos, target);
     else {
       this.camera.position.copy(pos);
-      this.controls.target.copy(center);
+      this.controls.target.copy(target);
       this.controls.update();
     }
   }
@@ -644,8 +692,9 @@ export class Viewer3D {
 
   private resize(): void {
     const r = this.el.getBoundingClientRect();
-    const wdt = Math.max(1, Math.floor(r.width));
-    const hgt = Math.max(1, Math.floor(r.height));
+    if (r.width < 2 || r.height < 2) return; // hidden: keep the last size
+    const wdt = Math.floor(r.width);
+    const hgt = Math.floor(r.height);
     this.renderer.setSize(wdt, hgt, false);
     this.renderer.domElement.style.width = `${wdt}px`;
     this.renderer.domElement.style.height = `${hgt}px`;
@@ -671,9 +720,39 @@ export class Viewer3D {
       (this.beaconPulse.material as THREE.MeshBasicMaterial).opacity = 0.85 * (1 - k);
     }
     this.controls.update();
-    this.renderer.render(this.scene, this.camera);
+    this.renderer.render(this.scene, this.camera); // also refreshes world matrices
+    this.keepLabelsInView();
     this.labelRenderer.render(this.scene, this.camera);
   };
+
+  /**
+   * Slide each tag along its anchor so it stays inside the view: a hazard or
+   * door near the edge of the frame would otherwise be cut off. The anchor
+   * point always stays within the tag, so the tag still touches its marker.
+   * Sizes are read before this frame's label writes, so this costs no extra
+   * layout.
+   */
+  private keepLabelsInView(): void {
+    const { width: W, height: H } = this.labelRenderer.getSize();
+    const m = 6;
+    const v = this.scratch;
+    this.scene.traverseVisible((o) => {
+      if (!(o instanceof CSS2DObject)) return;
+      const c0 = (o.userData.center0 ??= o.center.clone()) as THREE.Vector2;
+      const w = o.element.offsetWidth;
+      const h = o.element.offsetHeight;
+      if (!w || !h) {
+        o.center.copy(c0);
+        return;
+      }
+      v.setFromMatrixPosition(o.matrixWorld).project(this.camera);
+      const px = (v.x * 0.5 + 0.5) * W;
+      const py = (-v.y * 0.5 + 0.5) * H;
+      const fit = (c: number, p: number, size: number, span: number) =>
+        Math.min(1, Math.max(0, Math.min((p - m) / size, Math.max(c, 1 - (span - m - p) / size))));
+      o.center.set(fit(c0.x, px, w, W), fit(c0.y, py, h, H));
+    });
+  }
 
   // ------------------------------------------------------------------ picking
 

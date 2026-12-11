@@ -506,7 +506,8 @@ textarea {
   pointer-events: none;
 }
 
-.cv-view.picking .cv-hint {
+.cv-view.picking .cv-hint,
+.cv-console:has(.cv-sheet-wrap:not([hidden])) .cv-hint {
   display: none;
 }
 
@@ -762,26 +763,31 @@ textarea {
   stroke-width: 0.06;
 }
 
-.cv-plan .entry text {
-  fill: #86efac;
+.cv-plan .tag {
   font-weight: 700;
   paint-order: stroke;
   stroke: #0b1220;
-  stroke-width: 0.08;
+  stroke-width: 0.09;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.cv-plan .tag.entry {
+  fill: #86efac;
+}
+
+.cv-plan .tag.hazard {
+  fill: #fdba74;
+}
+
+.cv-plan .tag.marker {
+  fill: #f1f5f9;
 }
 
 .cv-plan .hazard path {
   fill: #f97316;
   stroke: #431407;
   stroke-width: 0.05;
-}
-
-.cv-plan .hazard text {
-  fill: #fdba74;
-  font-weight: 700;
-  paint-order: stroke;
-  stroke: #0b1220;
-  stroke-width: 0.08;
 }
 
 .cv-plan .hazard .bang {
@@ -794,14 +800,6 @@ textarea {
 .cv-plan .marker circle {
   stroke: #0b1220;
   stroke-width: 0.06;
-}
-
-.cv-plan .marker text {
-  fill: #f1f5f9;
-  font-weight: 700;
-  paint-order: stroke;
-  stroke: #0b1220;
-  stroke-width: 0.08;
 }
 
 .cv-plan .selected {
@@ -1007,6 +1005,7 @@ textarea {
   border: 1px solid #2b3d5f;
   border-radius: 10px;
   background: var(--panel-2);
+  color: var(--text);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -1401,21 +1400,21 @@ textarea {
 
 .cv-sheet-wrap {
   position: absolute;
-  inset: 0;
+  inset: 58px 0 0;
   z-index: 20;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 12px;
-  background: rgba(2, 6, 23, 0.55);
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 10px;
+  background: rgba(2, 6, 23, 0.3);
 }
 
 .cv-sheet {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: min(520px, 100%);
-  max-height: calc(100% - 24px);
+  width: min(420px, 100%);
+  max-height: 100%;
   padding: 16px;
   overflow-y: auto;
   border: 1px solid #2b3d5f;
@@ -1615,6 +1614,17 @@ textarea {
 
   .cv-hint {
     display: none;
+  }
+
+  .cv-sheet-wrap {
+    inset: 0;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(2, 6, 23, 0.55);
+  }
+
+  .cv-sheet {
+    width: 100%;
   }
 }
 
@@ -2026,9 +2036,16 @@ textarea {
 }
 
 .demo-console {
+  position: relative;
   min-width: 0;
   min-height: 0;
   border-right: 1px solid var(--border);
+}
+
+.demo-console > .cv-console {
+  position: absolute;
+  inset: 0;
+  height: auto;
 }
 
 .demo-phone-col {
@@ -2089,7 +2106,7 @@ textarea {
   }
 
   .demo-console {
-    height: 100vh;
+    height: calc(100vh - 44px);
     border-right: 0;
   }
 

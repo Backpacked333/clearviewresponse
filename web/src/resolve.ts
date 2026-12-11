@@ -46,6 +46,9 @@ const SIDES: { re: RegExp; word: string; opposite: string }[] = [
   { re: /\b(corner)\b/, word: 'corner', opposite: '' },
 ];
 
+/** Words too generic to identify a room by its features ("window over the back yard"). */
+const GENERIC = new Set(['back', 'front', 'left', 'right', 'over', 'side', 'door', 'doors', 'window', 'windows', 'room', 'with', 'facing', 'yard', 'wall', 'floor', 'near', 'from', 'into', 'onto']);
+
 export function normalize(text: string): string {
   return text
     .toLowerCase()
@@ -158,7 +161,7 @@ export function resolveRoom(text: string, building: Building, limit = 5): Candid
         why.push('outside door');
       }
       for (const f of feats) {
-        const key = f.split(' ').filter((w) => w.length > 3);
+        const key = f.split(' ').filter((w) => w.length > 3 && !GENERIC.has(w));
         if (key.some((w) => words.has(w))) {
           score += 2;
           why.push(f);

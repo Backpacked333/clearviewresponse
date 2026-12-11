@@ -431,7 +431,8 @@ export class IncidentConsole {
         cap.textContent = f.name;
         cell.appendChild(cap);
       }
-      const p = new Plan2D(cell, this.o.building, { onRoomClick: (id) => this.roomClicked(id) });
+      const many = floors.length > 1;
+      const p = new Plan2D(cell, this.o.building, { fit: many ? 'building' : 'floor', compact: many, onRoomClick: (id) => this.roomClicked(id) });
       p.setFloor(f.id);
       p.setIncident(this.state);
       p.setSelected(this.selected);
@@ -474,7 +475,10 @@ export class IncidentConsole {
   // ------------------------------------------------------------------ action sheet
 
   private openSheet(id: string): void {
-    if (!this.index.has(id)) return;
+    const where = this.index.get(id);
+    if (!where) return;
+    // Showing one floor: switch to the room's floor so the selected room is on screen.
+    if (this.mode !== 'all' && this.mode !== where.floor.id) this.setMode(where.floor.id);
     this.sheetRoom = id;
     this.select(id);
     this.renderSheet();
