@@ -138,6 +138,23 @@ export class IncidentConsole {
     return this.root.querySelector(`[data-k="${k}"]`) as T;
   }
 
+  /**
+   * An input + button row: Enter in the input or a click on the button runs `run`. Deliberately not
+   * a form element: in a sandboxed frame without allow-forms (an embedded console, a hosted demo)
+   * the browser blocks submission before the submit event fires, so a form handler would do nothing.
+   */
+  private onEnter(k: string, run: () => void): void {
+    const row = this.root.querySelector<HTMLElement>(`[data-k="${k}"]`);
+    if (!row) return;
+    row.querySelector('button')?.addEventListener('click', run);
+    row.querySelector('input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing) {
+        e.preventDefault();
+        run();
+      }
+    });
+  }
+
   private can(type: string): boolean {
     return PERMISSIONS[this.o.role].has(type) && this.state.status === 'active';
   }
@@ -237,21 +254,21 @@ export class IncidentConsole {
           <label class="cv-field"><span>Find room from what the caller says</span>
             <input type="search" data-k="resolveInput" placeholder="e.g. kid's room upstairs at the back" autocomplete="off" maxlength="200"></label>
           <div class="cv-cands" data-k="cands"></div>
-          <form class="cv-inline" data-k="msgForm">
-            <label class="cv-field"><span>Message to the caller's phone</span><input data-k="msgInput" maxlength="500" placeholder="e.g. Stay where you are. Help is on the way." autocomplete="off"></label>
-            <button class="cv-btn primary" type="submit">Send</button>
-          </form>
+          <div class="cv-inline" data-k="msgForm">
+            <label class="cv-field"><span>Message to the caller's phone</span><input data-k="msgInput" maxlength="500" placeholder="e.g. Stay where you are. Help is on the way." autocomplete="off" enterkeyhint="send"></label>
+            <button class="cv-btn primary" type="button">Send</button>
+          </div>
           <div class="cv-lastmsg" data-k="lastMsg"></div>
           ${
             this.o.demo
-              ? `<div class="cv-demo-note">Demo: the caller's phone is live on the right. Anything the caller sends shows up here.</div>`
+              ? `<div class="cv-demo-note">Demo: the caller's phone is live on this page. Anything the caller sends shows up here.</div>`
               : `<div class="cv-links">
             <button class="cv-btn" data-act="caller-link">Create caller link</button>
             <div data-k="callerLinkOut"></div>
-            <form class="cv-inline" data-k="respForm">
-              <label class="cv-field"><span>Responder link</span><input data-k="respName" maxlength="60" placeholder="Unit or name, e.g. Engine 7"></label>
-              <button class="cv-btn" type="submit">Create</button>
-            </form>
+            <div class="cv-inline" data-k="respForm">
+              <label class="cv-field"><span>Responder link</span><input data-k="respName" maxlength="60" placeholder="Unit or name, e.g. Engine 7" enterkeyhint="go"></label>
+              <button class="cv-btn" type="button">Create</button>
+            </div>
             <div data-k="respLinkOut"></div>
           </div>`
           }
@@ -265,7 +282,7 @@ export class IncidentConsole {
       <section class="cv-card"><h2>Log</h2>
         ${
           this.can('note')
-            ? `<form class="cv-inline" data-k="noteForm"><input data-k="noteInput" maxlength="500" placeholder="Add a note to the log" aria-label="Add a note to the log" autocomplete="off"><button class="cv-btn" type="submit">Add</button></form>`
+            ? `<div class="cv-inline" data-k="noteForm"><input data-k="noteInput" maxlength="500" placeholder="Add a note to the log" aria-label="Add a note to the log" autocomplete="off" enterkeyhint="done"><button class="cv-btn" type="button">Add</button></div>`
             : ''
         }
         <ol class="cv-log" data-k="log"></ol>
@@ -344,26 +361,21 @@ export class IncidentConsole {
     });
     this.q<HTMLInputElement>('explode').addEventListener('input', (e) => this.viewer?.setExplode(Number((e.target as HTMLInputElement).value)));
     this.q<HTMLInputElement>('resolveInput')?.addEventListener('input', () => this.renderCands());
-    this.q<HTMLFormElement>('msgForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
+    this.onEnter('msgForm', () => {
       const input = this.q<HTMLInputElement>('msgInput');
       const text = input.value.trim();
       if (!text) return;
       this.send({ type: 'caller_message', text });
       input.value = '';
     });
-    this.q<HTMLFormElement>('noteForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
+    this.onEnter('noteForm', () => {
       const input = this.q<HTMLInputElement>('noteInput');
       const text = input.value.trim();
       if (!text) return;
       this.send({ type: 'note', text });
       input.value = '';
     });
-    this.q<HTMLFormElement>('respForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      void this.createResponderLink();
-    });
+    this.onEnter('respForm', () => void this.createResponderLink());
   }
 
   private init3D(): void {
