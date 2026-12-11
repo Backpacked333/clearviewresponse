@@ -175,7 +175,7 @@ def create_app(
         return {
             "url": url,
             "absolute_url": f"{base}/{url.removeprefix('./')}",
-            "sms": "No SMS provider is configured: read the link to the caller or send it from your CAD / text-to-911 system.",
+            "sms": "not sent automatically (no SMS gateway configured). Send the link from your CAD or text-to-911 system.",
         }
 
     @app.post("/api/incidents/{iid}/responder-link")

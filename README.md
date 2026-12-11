@@ -12,6 +12,8 @@ point to the room they are in.
 > needs agency sign-in, durable storage, and accuracy testing on real listings. See
 > [Limitations](#limitations-and-next-steps).
 
+![Dispatcher console: the demo house in 3D, with the caller located in Bedroom 3 and the caller's phone on the right](docs/screenshots/console-3d.jpg)
+
 ## How it works
 
 **Before any call.** For each property, ClearView collects whatever licensed data exists:
@@ -35,6 +37,11 @@ where it came from and how confident the model is.
    has a plain-language description the dispatcher can read back to confirm: *"Upstairs ·
    back-left corner · above the family room"*.
 
+<p>
+  <img src="docs/screenshots/console-2d.jpg" width="73%" alt="2D floor plans of all three floors, with entries, hazards and low-confidence rooms marked">
+  <img src="docs/screenshots/caller-phone.png" width="24%" alt="The caller's phone after sending their location">
+</p>
+
 ## Try the demo
 
 Requires Python 3.11+ and Node 20+.
@@ -48,10 +55,6 @@ pip install -e ".[dev]"
 ```
 
 ```bash
-python scripts/make_demo.py
-```
-
-```bash
 cd web && npm install && npm run build && cd ..
 ```
 
@@ -59,11 +62,14 @@ cd web && npm install && npm run build && cd ..
 clearview serve
 ```
 
-Open <http://127.0.0.1:8000/> and start a demo incident. It opens the dispatcher console and
-gives you the caller link: open that on a phone or in a second window, tap a room, and watch it
-appear on the console. The demo house at 318 Larkspur Court is fictional.
+Open <http://127.0.0.1:8000/> and click **Start a demo incident**. The dispatcher console opens.
+Click **Create caller link** and open that link on a phone or in a second window. Tap a floor, then a
+room, and watch it appear on the console. The demo house at 318 Larkspur Court is fictional;
+`python scripts/make_demo.py` regenerates its model.
 
-`web/dist/demo.html` runs the whole demo in one page without a server.
+The start page also links to an offline demo (`demo.html`) that runs the console and the
+caller's phone side by side in one page with no server calls. Any static file server can host
+`web/dist` on its own.
 
 Run the tests with `pytest`.
 
