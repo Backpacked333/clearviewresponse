@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from . import geometry as g
-from .describe import enrich, stair_polygon
+from .describe import enrich, stair_foot, stair_head, stair_polygon
 from .model import (
     CIRCULATION_TYPES,
     HABITABLE_TYPES,
@@ -258,6 +258,9 @@ def _floor_meta(levels: list[int]) -> dict[int, tuple[str, str, float, float]]:
     return meta
 
 
+GARAGE_WIDTH = {1: 3.8, 2: 6.4, 3: 9.2}  # by number of spaces (meters)
+
+
 def layout(program: Program, width: float | None = None, depth: float | None = None):
     """Place the program's rooms. Returns (floors, stairs, entries, warnings)."""
     levels = sorted({0, *range(program.levels_above_grade), *([-1] if program.basement else [])})
@@ -268,9 +271,18 @@ def layout(program: Program, width: float | None = None, depth: float | None = N
 
     above = [lvl for lvl in levels if lvl >= 0]
     per_floor = max(sum(r.target_area for r in program.on(lvl) if r.zone != "garage") for lvl in above)
+    warnings: list[str] = []
+    has_garage = any(r.zone == "garage" for r in program.on(0))
+    garage_w = GARAGE_WIDTH[max(1, min(program.garage_spaces or 2, 3))] if has_garage else 0.0
     if width and depth:
-        W, D = width, depth
-    else:
+        W, D = width - garage_w, depth  # building footprints include an attached garage
+        if W < 4.0 or per_floor > 1.05 * W * D:
+            warnings.append(
+                f"The building footprint ({width:.0f} x {depth:.0f} m) is too small for the rooms the property data lists, "
+                "so it was not used. Check that the footprint is the house and not an outbuilding."
+            )
+            width = depth = None
+    if not (width and depth):
         A = per_floor * 1.25
         W = math.sqrt(A * 1.3)
         D = A / W
@@ -286,7 +298,6 @@ def layout(program: Program, width: float | None = None, depth: float | None = N
     sc0 = round(sx1 - STAIR_W, 2)  # stair column
     ys = round(max(1.6, min(2.6, D - run - LANDING - 1.6)), 2) if has_stair else 0.0
     ye = round(ys + run, 2)
-    warnings: list[str] = []
     if has_stair and ye + LANDING > D - 0.5:
         warnings.append("stair run barely fits the assumed footprint")
 
@@ -394,8 +405,7 @@ def layout(program: Program, width: float | None = None, depth: float | None = N
     garage_prog = next((r for r in program.on(0) if r.zone == "garage"), None)
     x_shift = 0.0
     if garage_prog:
-        spaces = max(1, min(program.garage_spaces or 2, 3))
-        gw = {1: 3.8, 2: 6.4, 3: 9.2}[spaces]
+        gw = garage_w
         gd = round(min(D, 6.8), 2)
         if program.garage_side == "left":
             x_shift = gw
@@ -427,7 +437,8 @@ def layout(program: Program, width: float | None = None, depth: float | None = N
                 p.rects = [(r[0] + x_shift, r[1], r[2] + x_shift, r[3]) for r in p.rects]
                 p.poly = [(x + x_shift, y) for x, y in p.poly]
         stair_polys = [stair_polygon(s) for s in stairs if fid in (s.from_floor, s.to_floor)]
-        openings, floor_entries = _connect(fid, pls, stair_polys, program)
+        landings = [stair_foot(s) for s in stairs if s.from_floor == fid] + [stair_head(s) for s in stairs if s.to_floor == fid]
+        openings, floor_entries = _connect(fid, pls, stair_polys, landings, program)
         entries += floor_entries
         rooms = [
             Room(
@@ -446,7 +457,7 @@ def layout(program: Program, width: float | None = None, depth: float | None = N
     return floors, stairs, entries, warnings
 
 
-def _connect(fid: str, pls: list[Placed], stair_polys, program: Program) -> tuple[list[Opening], list[Entry]]:
+def _connect(fid: str, pls: list[Placed], stair_polys, landings: list[g.Pt], program: Program) -> tuple[list[Opening], list[Entry]]:
     openings: list[Opening] = []
     entries: list[Entry] = []
     linked: set[frozenset[str]] = set()
@@ -493,14 +504,43 @@ def _connect(fid: str, pls: list[Placed], stair_polys, program: Program) -> tupl
         for q in pls[i + 1 :]:
             if frozenset((p.type, q.type)) in OPEN_PLAN:
                 link(p, q, "opening")
-    # Anything still unconnected (e.g. a wing room with no hall frontage): door to a neighbour.
-    connected = {rid for key in linked for rid in key}
-    for p in pls:
-        if p.id in connected or p.type == "garage":
-            continue
-        for q in sorted(pls, key=lambda q: q.type in ("closet", "bathroom", "half_bath", "garage")):
-            if q is not p and link(p, q):
-                break
+    # Rooms with no wall on a hall (inner rooms of a deep wing) must still be reachable: grow
+    # outward from the circulation, each time adding the door that best extends what is reached.
+    house = [p for p in pls if p.type != "garage"]
+    roots = {p.id for p in house if p.type in CIRCULATION_TYPES}
+    if not roots:  # e.g. a basement with no hall: start in the room the stairs land in
+        roots = {p.id for p in house if any(g.point_in_polygon(pt, p.poly) for pt in landings)}
+    if not roots and house:
+        roots = {max(house, key=lambda p: g.area(p.poly)).id}
+
+    def rank(q: Placed) -> int:  # prefer a door into a hall, then a living space; baths and closets last
+        if q.type in CIRCULATION_TYPES:
+            return 0
+        if q.type in ("closet", "bathroom", "half_bath", "pantry"):
+            return 3
+        return 2 if q.type in ("utility", "laundry", "storage", "unfinished") else 1
+
+    while True:
+        reached, stack = set(roots), list(roots)
+        while stack:
+            cur = stack.pop()
+            for key in linked:
+                if cur in key:
+                    for other in key - {cur}:
+                        if other not in reached:
+                            reached.add(other)
+                            stack.append(other)
+        options = [
+            (rank(q), -max(g.dist(*seg) for seg in segs_between(p, q)), p, q)
+            for p in house
+            if p.id not in reached
+            for q in house
+            if q.id in reached and segs_between(p, q)
+        ]
+        if not options:
+            break
+        _, _, p, q = min(options, key=lambda t: t[:2])
+        link(p, q, "opening" if frozenset((p.type, q.type)) in OPEN_PLAN else "door")
 
     def exterior(p: Placed, direction: str | None = None):
         out = []
